@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment - Iranga</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body {
+      margin: 0;
+      background: url('bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      padding: 40px 15px;
+    }
+    .card {
+      background: rgba(24, 24, 24, 0.95);
+      width: 100%;
+      max-width: 540px;
+      border-radius: 36px;
+      padding: 40px 30px;
+      text-align: center;
+    }
+    .qr { width: 260px; max-width: 80%; background: #fff; padding: 12px; border-radius: 12px; margin: 20px 0; }
+    .upi-link { display: block; color: #4da6ff; font-size: 1.5rem; font-weight: bold; margin: 15px 0 25px; }
+    input {
+      width: 100%;
+      padding: 14px 20px;
+      margin: 20px 0;
+      border-radius: 30px;
+      border: 1.5px solid #aaa;
+      background: transparent;
+      color: #fff;
+      text-align: center;
+      font-size: 1rem;
+    }
+    .reg-btn {
+      padding: 14px 55px;
+      border-radius: 30px;
+      border: none;
+      background: #fff;
+      color: #000;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Payment</h1>
+    <p>Kindly scan the QR code for payment and once the transaction is successful, enter the transaction ID and register.</p>
+
+    <img src="qr.png" alt="UPI QR Code" class="qr" />
+    <div>OR</div>
+    <a id="mobilePayLink" href="#" class="upi-link">Click Here To Pay Through Mobile</a>
+
+    <p style="font-size: 1.2rem;">Cost: Rs.<span id="costDisplay">0</span></p>
+    <p style="font-size: 1.1rem;">Number of events chosen: <span id="countDisplay">0</span></p>
+
+    <input type="text" id="txnId" placeholder="Transaction ID" required />
+    <button type="button" class="reg-btn" id="submitBtn" onclick="submitRegistration()">Register</button>
+  </div>
+
+  <script>
+    const regData = JSON.parse(localStorage.getItem('irangaReg') || '{}');
+    document.getElementById('costDisplay').textContent = regData.totalCost || 0;
+    document.getElementById('countDisplay').textContent = regData.count || 0;
+
+    const upiId = 'YOUR_UPI_ID@okaxis';
+    document.getElementById('mobilePayLink').href =
+      `upi://pay?pa=${upiId}&pn=IrangaFest&am=${regData.totalCost || 0}&cu=INR`;
+
+    function submitRegistration() {
+      const txnId = document.getElementById('txnId').value.trim();
+      if (!txnId) {
+        alert('Please enter your UPI Transaction ID.');
+        return;
+      }
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+
+      const payload = { ...regData, transactionId: txnId };
+
+      fetch('https://script.google.com/macros/s/AKfycbwRWefBRmjS6QjLMZk4LzhWNszX-6sgLu0d_1o03OakgJUGZMcOasGbNTEDNN5VhAHT2g/exec', {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        alert('Registration Successful! See you at Iranga.');
+        localStorage.removeItem('irangaReg');
+        window.location.href = 'index.html';
+      })
+      .catch(() => {
+        alert('Submission failed. Please check your internet and try again.');
+        btn.disabled = false;
+        btn.textContent = 'Register';
+      });
+    }
+  </script>
+</body>
+</html>

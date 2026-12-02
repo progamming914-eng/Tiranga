@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iranga Registration</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body {
+      margin: 0;
+      background: url('bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      padding: 40px 15px;
+    }
+    .card {
+      background: rgba(24, 24, 24, 0.95);
+      width: 100%;
+      max-width: 540px;
+      border-radius: 36px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+    .logo { width: 80px; margin-bottom: 10px; }
+    h1 { font-size: 2rem; margin: 10px 0 25px; }
+    input[type="text"], input[type="tel"], input[type="email"] {
+      width: 100%;
+      padding: 14px 20px;
+      margin-bottom: 15px;
+      border-radius: 30px;
+      border: 1.5px solid #aaa;
+      background: transparent;
+      color: #fff;
+      text-align: center;
+      font-size: 1rem;
+      outline: none;
+    }
+    input:focus { background: #fff; color: #000; border-color: #fff; }
+    .grade-group { margin: 22px 0; }
+    .grade-title { font-size: 1.2rem; margin-bottom: 10px; }
+    .events-btn {
+      padding: 10px 32px;
+      border-radius: 25px;
+      border: 1.5px solid #aaa;
+      background: transparent;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .events-btn.active, .events-btn:hover { background: #fff; color: #000; }
+    .event-list {
+      display: none;
+      background: #242424;
+      border-radius: 14px;
+      padding: 15px 20px;
+      margin-top: 12px;
+      text-align: left;
+    }
+    .event-list label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+    .event-list input[type="checkbox"] { width: 20px; height: 20px; accent-color: #fff; }
+    .continue-btn {
+      margin-top: 30px;
+      padding: 14px 55px;
+      border-radius: 30px;
+      border: none;
+      background: #fff;
+      color: #000;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="logo.png" alt="Logo" class="logo" />
+    <h1>EuroSchool HSR</h1>
+
+    <input type="text" id="school" placeholder="School Name" required />
+    <input type="text" id="name" placeholder="Student / Coordinator Name" required />
+    <input type="tel" id="phone" placeholder="Phone Number" required />
+    <input type="email" id="email" placeholder="Email Address" required />
+
+    <p style="margin: 25px 0; font-size: 1.1rem;">Last Date for Registration is 5th August, 2026</p>
+
+    <div class="grade-group">
+      <div class="grade-title">Nursery, Junior KG, Senior KG</div>
+      <button type="button" class="events-btn" onclick="toggleEvents(this, 'kg-events')">Events</button>
+      <div class="event-list" id="kg-events">
+        <label><input type="checkbox" value="Star Style Showdown (KG)" data-price="100" /> Star Style Showdown - Rs. 100</label>
+        <label><input type="checkbox" value="Flaunt And Express (KG)" data-price="100" /> Flaunt And Express - Rs. 100</label>
+      </div>
+    </div>
+
+    <div class="grade-group">
+      <div class="grade-title">Grade 1–2</div>
+      <button type="button" class="events-btn" onclick="toggleEvents(this, 'g12-events')">Events</button>
+      <div class="event-list" id="g12-events">
+        <label><input type="checkbox" value="Rhythm Beats (Grade 1-2)" data-price="100" /> Rhythm Beats - Rs. 100</label>
+        <label><input type="checkbox" value="Colour Splash (Grade 1-2)" data-price="100" /> Colour Splash - Rs. 100</label>
+      </div>
+    </div>
+
+    <div class="grade-group">
+      <div class="grade-title">Grade 3–5</div>
+      <button type="button" class="events-btn" onclick="toggleEvents(this, 'g35-events')">Events</button>
+      <div class="event-list" id="g35-events">
+        <label><input type="checkbox" value="Solo Spotlight (Grade 3-5)" data-price="100" /> Solo Spotlight - Rs. 100</label>
+        <label><input type="checkbox" value="Junior Debate (Grade 3-5)" data-price="100" /> Junior Debate - Rs. 100</label>
+      </div>
+    </div>
+
+    <div class="grade-group">
+      <div class="grade-title">Grade 6–8</div>
+      <button type="button" class="events-btn" onclick="toggleEvents(this, 'g68-events')">Events</button>
+      <div class="event-list" id="g68-events">
+        <label><input type="checkbox" value="Group Groove (Grade 6-8)" data-price="100" /> Group Groove - Rs. 100</label>
+        <label><input type="checkbox" value="Quiz Arena (Grade 6-8)" data-price="100" /> Quiz Arena - Rs. 100</label>
+      </div>
+    </div>
+
+    <div class="grade-group">
+      <div class="grade-title">Grade 9–12</div>
+      <button type="button" class="events-btn" onclick="toggleEvents(this, 'g912-events')">Events</button>
+      <div class="event-list" id="g912-events">
+        <label><input type="checkbox" value="Battle of Bands (Grade 9-12)" data-price="100" /> Battle of Bands - Rs. 100</label>
+        <label><input type="checkbox" value="Turncoat Debate (Grade 9-12)" data-price="100" /> Turncoat Debate - Rs. 100</label>
+      </div>
+    </div>
+
+    <button type="button" class="continue-btn" onclick="goToPayment()">Continue</button>
+  </div>
+
+  <script>
+    function toggleEvents(btn, id) {
+      btn.classList.toggle('active');
+      const box = document.getElementById(id);
+      box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function goToPayment() {
+      const school = document.getElementById('school').value.trim();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+
+      if (!school || !name || !phone || !email) {
+        alert('Please fill in all details before continuing.');
+        return;
+      }
+
+      const checked = document.querySelectorAll('input[type="checkbox"]:checked');
+      if (checked.length === 0) {
+        alert('Please select at least one event.');
+        return;
+      }
+
+      let events = [];
+      let totalCost = 0;
+      checked.forEach(cb => {
+        events.push(cb.value);
+        totalCost += Number(cb.dataset.price);
+      });
+
+      localStorage.setItem('irangaReg', JSON.stringify({
+        school, name, phone, email,
+        events: events.join(', '),
+        count: events.length,
+        totalCost
+      }));
+
+      window.location.href = 'payment.html';
+    }
+  </script>
+</body>
+</html>
