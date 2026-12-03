@@ -6,6 +6,18 @@
   <title>Iranga Registration</title>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+    @keyframes fadeInPage {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -19,7 +31,10 @@
       flex-direction: column;
       align-items: center;
       padding: 40px 15px;
+      opacity: 0;
+      animation: fadeInPage 0.7s ease-out forwards;
     }
+
     .card {
       background: rgba(24, 24, 24, 0.95);
       width: 100%;
@@ -30,6 +45,7 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
       height: fit-content;
     }
+
     .contact-card {
       background: rgba(24, 24, 24, 0.95);
       width: 100%;
@@ -40,28 +56,35 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
       margin-top: 30px;
     }
+
     .contact-item {
       padding: 14px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.25);
     }
+
     .contact-item:last-of-type {
       border-bottom: none;
     }
+
     .contact-name {
       font-size: 1.15rem;
       font-weight: 600;
       margin-bottom: 4px;
     }
+
     .contact-phone a {
       color: #fff;
       text-decoration: none;
       font-size: 1.05rem;
     }
+
     .contact-phone a:hover {
       text-decoration: underline;
     }
+
     .logo { width: 80px; margin-bottom: 10px; }
     h1 { font-size: 2rem; margin: 10px 0 25px; }
+
     input[type="text"], input[type="tel"], input[type="email"] {
       width: 100%;
       padding: 14px 20px;
@@ -74,9 +97,11 @@
       font-size: 1rem;
       outline: none;
     }
+
     input:focus { background: #fff; color: #000; border-color: #fff; }
     .grade-group { margin: 22px 0; }
     .grade-title { font-size: 1.2rem; margin-bottom: 10px; }
+
     .events-btn {
       padding: 10px 32px;
       border-radius: 25px;
@@ -87,7 +112,9 @@
       cursor: pointer;
       transition: 0.2s;
     }
+
     .events-btn.active, .events-btn:hover { background: #fff; color: #000; }
+
     .event-list {
       display: none;
       background: #242424;
@@ -96,6 +123,7 @@
       margin-top: 12px;
       text-align: left;
     }
+
     .event-list label {
       display: flex;
       align-items: center;
@@ -104,7 +132,14 @@
       font-size: 1.05rem;
       cursor: pointer;
     }
-    .event-list input[type="checkbox"] { width: 20px; height: 20px; accent-color: #fff; flex-shrink: 0; }
+
+    .event-list input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #fff;
+      flex-shrink: 0;
+    }
+
     .continue-btn {
       margin-top: 30px;
       padding: 14px 55px;
@@ -120,7 +155,7 @@
 </head>
 <body>
   <div class="card">
-    <img src="1a97dbe3-fe7e-4d9f-86ab-2d188f96aaa7.jpeg" alt="Logo" class="logo" />
+    <img src="download.jpg" alt="Logo" class="logo" />
     <h1>EuroSchool HSR</h1>
 
     <input type="text" id="school" placeholder="School Name" required />
@@ -193,73 +228,4 @@
       <div class="grade-title">Grade 6–12</div>
       <button type="button" class="events-btn" onclick="toggleEvents(this, 'g612-events')">Events</button>
       <div class="event-list" id="g612-events">
-        <label><input type="checkbox" value="Swirls and Twirls (Grade 6-12)" data-price="350" /> Swirls and Twirls – Rs. 350</label>
-        <label><input type="checkbox" value="Sovereignty Symphony (Grade 6-12)" data-price="350" /> Sovereignty Symphony – Rs. 350</label>
-      </div>
-    </div>
-
-    <button type="button" class="continue-btn" onclick="goToPayment()">Continue</button>
-  </div>
-
-  <div class="contact-card">
-    <h2 style="margin-top: 0; font-size: 1.75rem;">Contact us</h2>
-
-    <div class="contact-item">
-      <div class="contact-name">Divya A T</div>
-      <div class="contact-phone"><a href="tel:+917208965938">+91 7208965938</a></div>
-    </div>
-
-    <div class="contact-item">
-      <div class="contact-name">Aisha</div>
-      <div class="contact-phone"><a href="tel:+9198415158608">+91 98415158608</a></div>
-    </div>
-
-    <div class="contact-item">
-      <div class="contact-name">Asha Suresh</div>
-      <div class="contact-phone"><a href="tel:+919980129437">+91 9980129437</a></div>
-    </div>
-  </div>
-
-  <script>
-    function toggleEvents(btn, id) {
-      btn.classList.toggle('active');
-      const box = document.getElementById(id);
-      box.style.display = box.style.display === 'block' ? 'none' : 'block';
-    }
-
-    function goToPayment() {
-      const school = document.getElementById('school').value.trim();
-      const name = document.getElementById('name').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const email = document.getElementById('email').value.trim();
-
-      if (!school || !name || !phone || !email) {
-        alert('Please fill in all details before continuing.');
-        return;
-      }
-
-      const checked = document.querySelectorAll('input[type="checkbox"]:checked');
-      if (checked.length === 0) {
-        alert('Please select at least one event.');
-        return;
-      }
-
-      let events = [];
-      let totalCost = 0;
-      checked.forEach(cb => {
-        events.push(cb.value);
-        totalCost += Number(cb.dataset.price);
-      });
-
-      localStorage.setItem('irangaReg', JSON.stringify({
-        school, name, phone, email,
-        events: events.join(', '),
-        count: events.length,
-        totalCost
-      }));
-
-      window.location.href = 'payment.html';
-    }
-  </script>
-</body>
-</html>
+        <label><input type="checkbox" value="Swirls and Twirls (Grade 6-12)" data-price="350" /> Swirls and Twirls – Rs.
