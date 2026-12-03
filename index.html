@@ -3,39 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Payment - Iranga</title>
+  <title>Iranga Registration</title>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-
-    @keyframes fadeInPage {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
     body {
       margin: 0;
       min-height: 100vh;
-      background-image: url('PASTE_EXACT_BG_FILENAME_HERE');
+      background-image: url('Gemini_Generated_Image_3zeu3t3zeu3t3zeu.jpeg');
       background-position: center center;
       background-repeat: no-repeat;
       background-size: cover;
       background-attachment: fixed;
       color: #fff;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
       padding: 40px 15px;
-      opacity: 0;
-      animation: fadeInPage 0.7s ease-out forwards;
     }
-
-    .payment-card {
+    .card {
       background: rgba(24, 24, 24, 0.95);
       width: 100%;
       max-width: 540px;
@@ -43,72 +28,44 @@
       padding: 40px 30px;
       text-align: center;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      height: fit-content;
     }
-
-    h1 {
-      font-size: 2rem;
-      margin: 0 0 14px;
+    .contact-card {
+      background: rgba(24, 24, 24, 0.95);
+      width: 100%;
+      max-width: 540px;
+      border-radius: 36px;
+      padding: 35px 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      margin-top: 30px;
     }
-
-    .instructions {
-      color: #d4d4d4;
-      font-size: 1rem;
-      line-height: 1.5;
-      margin: 0 0 24px;
+    .contact-item {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
     }
-
-    .qr-box {
-      background: #fff;
-      padding: 12px;
-      border-radius: 18px;
-      display: inline-block;
-      margin-bottom: 14px;
+    .contact-item:last-of-type {
+      border-bottom: none;
     }
-
-    .qr-box img {
-      display: block;
-      width: 170px;
-      height: 170px;
-      object-fit: contain;
-    }
-
-    .or-text {
-      margin: 10px 0;
-      font-size: 0.95rem;
-      color: #aaa;
-    }
-
-    .mobile-pay-link {
-      display: inline-block;
-      color: #6ab7ff;
-      font-size: 1.05rem;
+    .contact-name {
+      font-size: 1.15rem;
       font-weight: 600;
-      text-decoration: underline;
-      margin-bottom: 22px;
+      margin-bottom: 4px;
     }
-
-    .summary {
-      background: #242424;
-      border-radius: 18px;
-      padding: 16px 20px;
-      margin-bottom: 22px;
-      line-height: 1.6;
-    }
-
-    .summary p {
-      margin: 6px 0;
+    .contact-phone a {
+      color: #fff;
+      text-decoration: none;
       font-size: 1.05rem;
     }
-
-    .selected-events {
-      font-size: 0.95rem;
-      color: #cccccc;
+    .contact-phone a:hover {
+      text-decoration: underline;
     }
-
-    input[type="text"] {
+    .logo { width: 80px; margin-bottom: 10px; }
+    h1 { font-size: 2rem; margin: 10px 0 25px; }
+    input[type="text"], input[type="tel"], input[type="email"] {
       width: 100%;
       padding: 14px 20px;
-      margin-bottom: 18px;
+      margin-bottom: 15px;
       border-radius: 30px;
       border: 1.5px solid #aaa;
       background: transparent;
@@ -117,14 +74,39 @@
       font-size: 1rem;
       outline: none;
     }
-
-    input[type="text"]:focus {
-      background: #fff;
-      color: #000;
-      border-color: #fff;
+    input:focus { background: #fff; color: #000; border-color: #fff; }
+    .grade-group { margin: 22px 0; }
+    .grade-title { font-size: 1.2rem; margin-bottom: 10px; }
+    .events-btn {
+      padding: 10px 32px;
+      border-radius: 25px;
+      border: 1.5px solid #aaa;
+      background: transparent;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
     }
-
-    .register-btn {
+    .events-btn.active, .events-btn:hover { background: #fff; color: #000; }
+    .event-list {
+      display: none;
+      background: #242424;
+      border-radius: 14px;
+      padding: 15px 20px;
+      margin-top: 12px;
+      text-align: left;
+    }
+    .event-list label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+    .event-list input[type="checkbox"] { width: 20px; height: 20px; accent-color: #fff; flex-shrink: 0; }
+    .continue-btn {
+      margin-top: 30px;
       padding: 14px 55px;
       border-radius: 30px;
       border: none;
@@ -134,86 +116,150 @@
       font-weight: 600;
       cursor: pointer;
     }
-
-    .status-msg {
-      margin-top: 18px;
-      font-size: 1rem;
-      color: #8ce99a;
-      min-height: 24px;
-    }
   </style>
 </head>
 <body>
-  <div class="payment-card">
-    <h1>Payment</h1>
-    <p class="instructions">
-      Kindly scan the QR code for payment and once the transaction is successful, enter the transaction ID and register.
-    </p>
+  <div class="card">
+    <img src="download.jpg" alt="Logo" class="logo" />
+    <h1>EuroSchool HSR</h1>
 
-    <div class="qr-box">
-      <img src="PASTE_QR_FILENAME_HERE" alt="Payment QR Code" />
+    <input type="text" id="school" placeholder="School Name" required />
+    <input type="text" id="name" placeholder="Student / Coordinator Name" required />
+    <input type="tel" id="phone" placeholder="Phone Number" required />
+    <input type="email" id="email" placeholder="Email Address" required />
+
+    <p style="margin: 25px 0; font-size: 1.1rem;">Last Date for Registration is 5th August, 2026</p>
+
+    <div class="grade-group">
+      <div class="grade-title">Nursery, Junior KG, Senior KG</div>
+      <button type="button" class="events-btn" onclick="toggleEvents(this, 'kg-events')">Events</button>
+      <div class="event-list" id="kg-events">
+        <label><input type="checkbox" value="Star Style Showdown (KG)" data-price="100" /> Star Style Showdown – Rs. 100</label>
+        <label><input type="checkbox" value="Flaunt And Express (KG)" data-price="100" /> Flaunt And Express – Rs. 100</label>
+      </div>
     </div>
 
-    <div class="or-text">OR</div>
-    <a class="mobile-pay-link" id="mobilePayLink" href="upi://pay?pa=YOUR_UPI_ID@BANK&pn=EuroSchool%20HSR&cu=INR">
-      Click Here To Pay Through Mobile
-    </a>
-
-    <div class="summary">
-      <p>Cost: Rs.<span id="costAmount">0</span></p>
-      <p>Number of events chosen: <span id="eventCount">0</span></p>
-      <p class="selected-events" id="selectedEventsText"></p>
+    <div class="grade-group">
+      <div class="grade-title">Grade 1–2</div>
+      <button type="button" class="events-btn" onclick="toggleEvents(this, 'g12-events')">Events</button>
+      <div class="event-list" id="g12-events">
+        <label><input type="checkbox" value="Soul Speaks (Grade 1-2)" data-price="100" /> Soul Speaks – Rs. 100</label>
+        <label><input type="checkbox" value="Book Binge (Grade 1-2)" data-price="100" /> Book Binge – Rs. 100</label>
+      </div>
     </div>
 
-    <input type="text" id="txnId" placeholder="Transaction ID" required />
-    <button type="button" class="register-btn" onclick="completeRegistration()">Register</button>
-    <div class="status-msg" id="statusMsg"></div>
+    <div class="grade-group">
+      <div class="grade-title">Grade 3–5</div>
+      <button type="button" class="events-btn" onclick="toggleEvents(this, 'g35-events')">Events</button>
+      <div class="event-list" id="g35-events">
+        <label><input type="checkbox" value="The Story Tellers' Realm (Grade 3-5)" data-price="100" /> The Story Tellers' Realm – Rs. 100</label>
+        <label><input type="checkbox" value="Bin To Brilliance (Grade 3-5)" data-price="200" /> Bin To Brilliance – Rs. 200</label>
+        <label><input type="checkbox" value="Songster (Grade 3-5)" data-price="100" /> Songster – Rs. 100</label>
+        <label><input type="checkbox" value="A Thought Bubble (Grade 3-5)" data-price="100" /> A Thought Bubble – Rs. 100</label>
+      </div>
+    </div>
+
+    <div class="grade-group">
+      <div class="grade-title">Grade 6–8</div>
+      <button type="button" class="events-btn" onclick="toggleEvents(this, 'g68-events')">Events</button>
+      <div class="event-list" id="g68-events">
+        <label><input type="checkbox" value="Fire Works of Freedom (Grade 6-8)" data-price="100" /> Fire Works of Freedom – Rs. 100</label>
+        <label><input type="checkbox" value="Junk to Funk (Grade 6-8)" data-price="200" /> Junk to Funk – Rs. 200</label>
+        <label><input type="checkbox" value="Poster Palette (Grade 6-8)" data-price="100" /> Poster Palette – Rs. 100</label>
+        <label><input type="checkbox" value="Rhythm Rumble (Grade 6-8)" data-price="100" /> Rhythm Rumble – Rs. 100</label>
+        <label><input type="checkbox" value="Unplugged Voices (Grade 6-8)" data-price="100" /> Unplugged Voices – Rs. 100</label>
+        <label><input type="checkbox" value="Choose and Voice (Grade 6-8)" data-price="100" /> Choose and Voice – Rs. 100</label>
+        <label><input type="checkbox" value="Face Flora (Grade 6-8)" data-price="100" /> Face Flora – Rs. 100</label>
+      </div>
+    </div>
+
+    <div class="grade-group">
+      <div class="grade-title">Grade 9–12</div>
+      <button type="button" class="events-btn" onclick="toggleEvents(this, 'g912-events')">Events</button>
+      <div class="event-list" id="g912-events">
+        <label><input type="checkbox" value="Enviro Heal (Grade 9-12)" data-price="200" /> Enviro Heal – Rs. 200</label>
+        <label><input type="checkbox" value="Celluloid (Grade 9-12)" data-price="200" /> Celluloid – Rs. 200</label>
+        <label><input type="checkbox" value="Flash Ad (Grade 9-12)" data-price="200" /> Flash Ad – Rs. 200</label>
+        <label><input type="checkbox" value="Gladiatorial Combat (Grade 9-12)" data-price="100" /> Gladiatorial Combat – Rs. 100</label>
+        <label><input type="checkbox" value="Minute Marvels (Grade 9-12)" data-price="100" /> Minute Marvels – Rs. 100</label>
+        <label><input type="checkbox" value="Harmonise Your Solo (Grade 9-12)" data-price="100" /> Harmonise Your Solo – Rs. 100</label>
+        <label><input type="checkbox" value="Quizzy Quest (Grade 9-12)" data-price="200" /> Quizzy Quest – Rs. 200</label>
+        <label><input type="checkbox" value="Markup Madness (Grade 9-12)" data-price="100" /> Markup Madness – Rs. 100</label>
+        <label><input type="checkbox" value="Venture Vault (Grade 9-12)" data-price="200" /> Venture Vault – Rs. 200</label>
+      </div>
+    </div>
+
+    <div class="grade-group">
+      <div class="grade-title">Grade 6–12</div>
+      <button type="button" class="events-btn" onclick="toggleEvents(this, 'g612-events')">Events</button>
+      <div class="event-list" id="g612-events">
+        <label><input type="checkbox" value="Swirls and Twirls (Grade 6-12)" data-price="350" /> Swirls and Twirls – Rs. 350</label>
+        <label><input type="checkbox" value="Sovereignty Symphony (Grade 6-12)" data-price="350" /> Sovereignty Symphony – Rs. 350</label>
+      </div>
+    </div>
+
+    <button type="button" class="continue-btn" onclick="goToPayment()">Continue</button>
+  </div>
+
+  <div class="contact-card">
+    <h2 style="margin-top: 0; font-size: 1.75rem;">Contact us</h2>
+
+    <div class="contact-item">
+      <div class="contact-name">Divya A T</div>
+      <div class="contact-phone"><a href="tel:+917208965938">+91 7208965938</a></div>
+    </div>
+
+    <div class="contact-item">
+      <div class="contact-name">Aisha</div>
+      <div class="contact-phone"><a href="tel:+9198415158608">+91 98415158608</a></div>
+    </div>
+
+    <div class="contact-item">
+      <div class="contact-name">Asha Suresh</div>
+      <div class="contact-phone"><a href="tel:+919980129437">+91 9980129437</a></div>
+    </div>
   </div>
 
   <script>
-    function loadRegistrationSummary() {
-      const raw = localStorage.getItem('irangaReg');
-      const costEl = document.getElementById('costAmount');
-      const countEl = document.getElementById('eventCount');
-      const eventsEl = document.getElementById('selectedEventsText');
-      const mobileLink = document.getElementById('mobilePayLink');
+    function toggleEvents(btn, id) {
+      btn.classList.toggle('active');
+      const box = document.getElementById(id);
+      box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    }
 
-      if (!raw) {
-        costEl.textContent = '0';
-        countEl.textContent = '0';
-        eventsEl.textContent = 'No saved registration found. Please go back and select events.';
+    function goToPayment() {
+      const school = document.getElementById('school').value.trim();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+
+      if (!school || !name || !phone || !email) {
+        alert('Please fill in all details before continuing.');
         return;
       }
 
-      const data = JSON.parse(raw);
-      const totalCost = Number(data.totalCost) || 0;
-      const count = Number(data.count) || 0;
-
-      costEl.textContent = totalCost;
-      countEl.textContent = count;
-      eventsEl.textContent = data.events ? `Events: ${data.events}` : '';
-
-      mobileLink.href = `upi://pay?pa=YOUR_UPI_ID@BANK&pn=EuroSchool%20HSR&am=${totalCost}&cu=INR`;
-    }
-
-    function completeRegistration() {
-      const txnId = document.getElementById('txnId').value.trim();
-      const statusEl = document.getElementById('statusMsg');
-
-      if (!txnId) {
-        alert('Please enter the Transaction ID after completing payment.');
+      const checked = document.querySelectorAll('input[type="checkbox"]:checked');
+      if (checked.length === 0) {
+        alert('Please select at least one event.');
         return;
       }
 
-      const raw = localStorage.getItem('irangaReg');
-      const regData = raw ? JSON.parse(raw) : {};
-      regData.transactionId = txnId;
-      localStorage.setItem('irangaReg', JSON.stringify(regData));
+      let events = [];
+      let totalCost = 0;
+      checked.forEach(cb => {
+        events.push(cb.value);
+        totalCost += Number(cb.dataset.price);
+      });
 
-      statusEl.textContent = `Registration recorded with Transaction ID: ${txnId}`;
+      localStorage.setItem('irangaReg', JSON.stringify({
+        school, name, phone, email,
+        events: events.join(', '),
+        count: events.length,
+        totalCost
+      }));
+
+      window.location.href = 'payment.html';
     }
-
-    window.addEventListener('DOMContentLoaded', loadRegistrationSummary);
   </script>
 </body>
 </html>
