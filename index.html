@@ -104,7 +104,7 @@
       font-size: 1.05rem;
       cursor: pointer;
     }
-    .event-list input[type="checkbox"] { width: 20px; height: 20px; accent-color: #fff; }
+    .event-list input[type="checkbox"] { width: 20px; height: 20px; accent-color: #fff; flex-shrink: 0; }
     .continue-btn {
       margin-top: 30px;
       padding: 14px 55px;
@@ -134,9 +134,8 @@
       <div class="grade-title">Nursery, Junior KG, Senior KG</div>
       <button type="button" class="events-btn" onclick="toggleEvents(this, 'kg-events')">Events</button>
       <div class="event-list" id="kg-events">
-        <label><input type="checkbox" value="Star Style Showdown (KG)" data-price="100" /> Star Style Showdown - Rs. 100</label>
-        <label><input type="checkbox" value="Flaunt And Express (KG)" data-price="100" /> Flaunt And Express - Rs. 100</label>
-        <label><input type="checkbox" value="Rhymes & Chimes (KG)" data-price="100" /> Rhymes & Chimes - Rs. 100</label>
+        <label><input type="checkbox" value="Star Style Showdown (KG)" data-price="100" /> Star Style Showdown – Rs. 100</label>
+        <label><input type="checkbox" value="Flaunt And Express (KG)" data-price="100" /> Flaunt And Express – Rs. 100</label>
       </div>
     </div>
 
@@ -144,9 +143,8 @@
       <div class="grade-title">Grade 1–2</div>
       <button type="button" class="events-btn" onclick="toggleEvents(this, 'g12-events')">Events</button>
       <div class="event-list" id="g12-events">
-        <label><input type="checkbox" value="Rhythm Beats (Grade 1-2)" data-price="100" /> Rhythm Beats - Rs. 100</label>
-        <label><input type="checkbox" value="Colour Splash (Grade 1-2)" data-price="100" /> Colour Splash - Rs. 100</label>
-        <label><input type="checkbox" value="Storytelling (Grade 1-2)" data-price="100" /> Storytelling - Rs. 100</label>
+        <label><input type="checkbox" value="Soul Speaks (Grade 1-2)" data-price="100" /> Soul Speaks – Rs. 100</label>
+        <label><input type="checkbox" value="Book Binge (Grade 1-2)" data-price="100" /> Book Binge – Rs. 100</label>
       </div>
     </div>
 
@@ -154,9 +152,10 @@
       <div class="grade-title">Grade 3–5</div>
       <button type="button" class="events-btn" onclick="toggleEvents(this, 'g35-events')">Events</button>
       <div class="event-list" id="g35-events">
-        <label><input type="checkbox" value="Solo Spotlight (Grade 3-5)" data-price="100" /> Solo Spotlight - Rs. 100</label>
-        <label><input type="checkbox" value="Junior Debate (Grade 3-5)" data-price="100" /> Junior Debate - Rs. 100</label>
-        <label><input type="checkbox" value="Poster Making (Grade 3-5)" data-price="100" /> Poster Making - Rs. 100</label>
+        <label><input type="checkbox" value="The Story Tellers' Realm (Grade 3-5)" data-price="100" /> The Story Tellers' Realm – Rs. 100</label>
+        <label><input type="checkbox" value="Bin To Brilliance (Grade 3-5)" data-price="200" /> Bin To Brilliance – Rs. 200</label>
+        <label><input type="checkbox" value="Songster (Grade 3-5)" data-price="100" /> Songster – Rs. 100</label>
+        <label><input type="checkbox" value="A Thought Bubble (Grade 3-5)" data-price="100" /> A Thought Bubble – Rs. 100</label>
       </div>
     </div>
 
@@ -164,9 +163,13 @@
       <div class="grade-title">Grade 6–8</div>
       <button type="button" class="events-btn" onclick="toggleEvents(this, 'g68-events')">Events</button>
       <div class="event-list" id="g68-events">
-        <label><input type="checkbox" value="Group Groove (Grade 6-8)" data-price="100" /> Group Groove - Rs. 100</label>
-        <label><input type="checkbox" value="Quiz Arena (Grade 6-8)" data-price="100" /> Quiz Arena - Rs. 100</label>
-        <label><input type="checkbox" value="Mono Act (Grade 6-8)" data-price="100" /> Mono Act - Rs. 100</label>
+        <label><input type="checkbox" value="Fire Works of Freedom (Grade 6-8)" data-price="100" /> Fire Works of Freedom – Rs. 100</label>
+        <label><input type="checkbox" value="Junk to Funk (Grade 6-8)" data-price="200" /> Junk to Funk – Rs. 200</label>
+        <label><input type="checkbox" value="Poster Palette (Grade 6-8)" data-price="100" /> Poster Palette – Rs. 100</label>
+        <label><input type="checkbox" value="Rhythm Rumble (Grade 6-8)" data-price="100" /> Rhythm Rumble – Rs. 100</label>
+        <label><input type="checkbox" value="Unplugged Voices (Grade 6-8)" data-price="100" /> Unplugged Voices – Rs. 100</label>
+        <label><input type="checkbox" value="Choose and Voice (Grade 6-8)" data-price="100" /> Choose and Voice – Rs. 100</label>
+        <label><input type="checkbox" value="Face Flora (Grade 6-8)" data-price="100" /> Face Flora – Rs. 100</label>
       </div>
     </div>
 
@@ -174,9 +177,24 @@
       <div class="grade-title">Grade 9–12</div>
       <button type="button" class="events-btn" onclick="toggleEvents(this, 'g912-events')">Events</button>
       <div class="event-list" id="g912-events">
-        <label><input type="checkbox" value="Battle of Bands (Grade 9-12)" data-price="100" /> Battle of Bands - Rs. 100</label>
-        <label><input type="checkbox" value="Turncoat Debate (Grade 9-12)" data-price="100" /> Turncoat Debate - Rs. 100</label>
-        <label><input type="checkbox" value="Street Play (Grade 9-12)" data-price="100" /> Street Play - Rs. 100</label>
+        <label><input type="checkbox" value="Enviro Heal (Grade 9-12)" data-price="200" /> Enviro Heal – Rs. 200</label>
+        <label><input type="checkbox" value="Celluloid (Grade 9-12)" data-price="200" /> Celluloid – Rs. 200</label>
+        <label><input type="checkbox" value="Flash Ad (Grade 9-12)" data-price="200" /> Flash Ad – Rs. 200</label>
+        <label><input type="checkbox" value="Gladiatorial Combat (Grade 9-12)" data-price="100" /> Gladiatorial Combat – Rs. 100</label>
+        <label><input type="checkbox" value="Minute Marvels (Grade 9-12)" data-price="100" /> Minute Marvels – Rs. 100</label>
+        <label><input type="checkbox" value="Harmonise Your Solo (Grade 9-12)" data-price="100" /> Harmonise Your Solo – Rs. 100</label>
+        <label><input type="checkbox" value="Quizzy Quest (Grade 9-12)" data-price="200" /> Quizzy Quest – Rs. 200</label>
+        <label><input type="checkbox" value="Markup Madness (Grade 9-12)" data-price="100" /> Markup Madness – Rs. 100</label>
+        <label><input type="checkbox" value="Venture Vault (Grade 9-12)" data-price="200" /> Venture Vault – Rs. 200</label>
+      </div>
+    </div>
+
+    <div class="grade-group">
+      <div class="grade-title">Grade 6–12</div>
+      <button type="button" class="events-btn" onclick="toggleEvents(this, 'g612-events')">Events</button>
+      <div class="event-list" id="g612-events">
+        <label><input type="checkbox" value="Swirls and Twirls (Grade 6-12)" data-price="350" /> Swirls and Twirls – Rs. 350</label>
+        <label><input type="checkbox" value="Sovereignty Symphony (Grade 6-12)" data-price="350" /> Sovereignty Symphony – Rs. 350</label>
       </div>
     </div>
 
