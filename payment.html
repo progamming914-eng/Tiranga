@@ -32,10 +32,7 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
     }
 
-    h1 {
-      font-size: 2rem;
-      margin: 0 0 14px;
-    }
+    h1 { font-size: 2rem; margin: 0 0 14px; }
 
     .instructions {
       color: #d4d4d4;
@@ -59,11 +56,7 @@
       object-fit: contain;
     }
 
-    .or-text {
-      margin: 10px 0;
-      font-size: 0.95rem;
-      color: #aaa;
-    }
+    .or-text { margin: 10px 0; font-size: 0.95rem; color: #aaa; }
 
     .mobile-pay-link {
       display: inline-block;
@@ -78,24 +71,18 @@
       background: #242424;
       border-radius: 18px;
       padding: 16px 20px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       line-height: 1.6;
+      text-align: left;
     }
 
-    .summary p {
-      margin: 6px 0;
-      font-size: 1.05rem;
-    }
-
-    .selected-events {
-      font-size: 0.95rem;
-      color: #cccccc;
-    }
+    .summary p { margin: 5px 0; font-size: 0.98rem; }
+    .selected-events { font-size: 0.92rem; color: #cccccc; margin-top: 8px; }
 
     input[type="text"] {
       width: 100%;
       padding: 14px 20px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       border-radius: 30px;
       border: 1.5px solid #aaa;
       background: transparent;
@@ -111,6 +98,21 @@
       border-color: #fff;
     }
 
+    .upload-box {
+      border: 1.5px dashed #aaa;
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .upload-box:hover { border-color: #fff; background: rgba(255, 255, 255, 0.05); }
+    .upload-box input[type="file"] { display: none; }
+    .upload-label { font-size: 0.98rem; color: #e0e0e0; cursor: pointer; display: block; }
+    .file-name { font-size: 0.88rem; color: #8ce99a; margin-top: 6px; }
+
     .register-btn {
       padding: 14px 55px;
       border-radius: 30px;
@@ -122,23 +124,28 @@
       cursor: pointer;
     }
 
+    .register-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .status-msg {
       margin-top: 18px;
-      font-size: 1rem;
-      color: #8ce99a;
+      font-size: 0.98rem;
       min-height: 24px;
+      line-height: 1.4;
     }
   </style>
 </head>
 <body>
   <div class="payment-card">
-    <h1>Payment</h1>
+    <h1>Payment & Verification</h1>
     <p class="instructions">
-      Kindly scan the QR code for payment and once the transaction is successful, enter the transaction ID and register.
+      Scan the QR code for payment, enter your Transaction ID, and upload a screenshot of the successful payment to complete registration.
     </p>
 
     <div class="qr-box">
-      <img src="download (1).jpg" alt="Payment QR Code" />
+      <img src="PASTE_QR_FILENAME_HERE" alt="Payment QR Code" />
     </div>
 
     <div class="or-text">OR</div>
@@ -146,58 +153,167 @@
       Click Here To Pay Through Mobile
     </a>
 
-    <div class="summary">
-      <p>Cost: Rs.<span id="costAmount">0</span></p>
-      <p>Number of events chosen: <span id="eventCount">0</span></p>
+    <div class="summary" id="summaryBox">
+      <p><strong>School:</strong> <span id="schoolText">—</span></p>
+      <p><strong>Name:</strong> <span id="nameText">—</span></p>
+      <p><strong>Phone:</strong> <span id="phoneText">—</span></p>
+      <p><strong>Email:</strong> <span id="emailText">—</span></p>
+      <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.15); margin: 10px 0;" />
+      <p><strong>Total Cost:</strong> Rs. <span id="costAmount">0</span> (<span id="eventCount">0</span> events)</p>
       <p class="selected-events" id="selectedEventsText"></p>
     </div>
 
-    <input type="text" id="txnId" placeholder="Transaction ID" required />
-    <button type="button" class="register-btn" onclick="completeRegistration()">Register</button>
+    <input type="text" id="txnId" placeholder="Enter UPI Transaction ID (min 8 characters)" required />
+
+    <label class="upload-box" for="screenshotInput">
+      <span class="upload-label">Tap to Upload Payment Screenshot (JPG / PNG)</span>
+      <input type="file" id="screenshotInput" accept="image/*" onchange="handleFileSelect(this)" />
+      <div class="file-name" id="fileNameDisplay"></div>
+    </label>
+
+    <button type="button" class="register-btn" id="submitBtn" onclick="verifyAndRegister()">Verify & Register</button>
     <div class="status-msg" id="statusMsg"></div>
   </div>
 
   <script>
+    const SCRIPT_URL = 'PASTE_GOOGLE_SCRIPT_WEB_APP_URL_HERE';
+
     function loadRegistrationSummary() {
       const raw = localStorage.getItem('irangaReg');
-      const costEl = document.getElementById('costAmount');
-      const countEl = document.getElementById('eventCount');
-      const eventsEl = document.getElementById('selectedEventsText');
-      const mobileLink = document.getElementById('mobilePayLink');
-
       if (!raw) {
-        costEl.textContent = '0';
-        countEl.textContent = '0';
-        eventsEl.textContent = 'No saved registration found. Please go back and select events.';
+        document.getElementById('selectedEventsText').textContent =
+          'No registration details found. Please go back to the registration page first.';
         return;
       }
 
       const data = JSON.parse(raw);
+      document.getElementById('schoolText').textContent = data.school || '—';
+      document.getElementById('nameText').textContent = data.name || '—';
+      document.getElementById('phoneText').textContent = data.phone || '—';
+      document.getElementById('emailText').textContent = data.email || '—';
+
       const totalCost = Number(data.totalCost) || 0;
-      const count = Number(data.count) || 0;
+      document.getElementById('costAmount').textContent = totalCost;
+      document.getElementById('eventCount').textContent = Number(data.count) || 0;
+      document.getElementById('selectedEventsText').textContent = data.events ? `Events: ${data.events}` : '';
 
-      costEl.textContent = totalCost;
-      countEl.textContent = count;
-      eventsEl.textContent = data.events ? `Events: ${data.events}` : '';
-
-      mobileLink.href = `upi://pay?pa=YOUR_UPI_ID@BANK&pn=EuroSchool%20HSR&am=${totalCost}&cu=INR`;
+      document.getElementById('mobilePayLink').href =
+        `upi://pay?pa=YOUR_UPI_ID@BANK&pn=EuroSchool%20HSR&am=${totalCost}&cu=INR`;
     }
 
-    function completeRegistration() {
-      const txnId = document.getElementById('txnId').value.trim();
-      const statusEl = document.getElementById('statusMsg');
+    function handleFileSelect(input) {
+      const display = document.getElementById('fileNameDisplay');
+      if (input.files && input.files[0]) {
+        display.textContent = `Selected: ${input.files[0].name}`;
+      } else {
+        display.textContent = '';
+      }
+    }
 
-      if (!txnId) {
-        alert('Please enter the Transaction ID after completing payment.');
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(',')[1]);
+        reader.onerror = error => reject(error);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function verifyAndRegister() {
+      const statusEl = document.getElementById('statusMsg');
+      const submitBtn = document.getElementById('submitBtn');
+      const raw = localStorage.getItem('irangaReg');
+
+      if (!raw) {
+        alert('Registration details missing. Please return to index.html and fill out the form.');
         return;
       }
 
-      const raw = localStorage.getItem('irangaReg');
-      const regData = raw ? JSON.parse(raw) : {};
-      regData.transactionId = txnId;
-      localStorage.setItem('irangaReg', JSON.stringify(regData));
+      const regData = JSON.parse(raw);
 
-      statusEl.textContent = `Registration recorded with Transaction ID: ${txnId}`;
+      // 1. Verify School, Email, and Phone Number
+      const schoolValid = regData.school && regData.school.trim().length >= 3;
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(regData.email || '');
+      const phoneDigits = (regData.phone || '').replace(/\D/g, '');
+      const phoneValid = phoneDigits.length >= 10 && phoneDigits.length <= 13;
+
+      if (!schoolValid || !emailValid || !phoneValid) {
+        statusEl.style.color = '#ff8787';
+        statusEl.textContent = 'Verification failed: Invalid school name, email, or phone number. Please go back and re-enter.';
+        return;
+      }
+
+      // 2. Verify Transaction ID
+      const txnId = document.getElementById('txnId').value.trim();
+      if (!/^[a-zA-Z0-9]{8,35}$/.test(txnId)) {
+        statusEl.style.color = '#ff8787';
+        statusEl.textContent = 'Please enter a valid Transaction ID (8–35 letters/numbers, no spaces).';
+        return;
+      }
+
+      // 3. Verify Payment Screenshot
+      const fileInput = document.getElementById('screenshotInput');
+      if (!fileInput.files || !fileInput.files[0]) {
+        statusEl.style.color = '#ff8787';
+        statusEl.textContent = 'Please upload a screenshot of your payment before registering.';
+        return;
+      }
+
+      const file = fileInput.files[0];
+      if (!file.type.startsWith('image/')) {
+        statusEl.style.color = '#ff8787';
+        statusEl.textContent = 'Only image files (JPG, PNG, etc.) are allowed for the screenshot.';
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        statusEl.style.color = '#ff8787';
+        statusEl.textContent = 'Screenshot must be under 5 MB.';
+        return;
+      }
+
+      // 4. Send to Google Sheet via Apps Script
+      submitBtn.disabled = true;
+      statusEl.style.color = '#ffd43b';
+      statusEl.textContent = 'Verifying details and uploading registration...';
+
+      try {
+        const base64Data = await fileToBase64(file);
+
+        const payload = {
+          school: regData.school.trim(),
+          name: regData.name.trim(),
+          phone: regData.phone.trim(),
+          email: regData.email.trim(),
+          events: regData.events,
+          count: regData.count,
+          totalCost: regData.totalCost,
+          transactionId: txnId,
+          screenshotBase64: base64Data,
+          screenshotName: file.name,
+          screenshotType: file.type
+        };
+
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          statusEl.style.color = '#8ce99a';
+          statusEl.textContent = `Verified & Registered! Transaction ID ${txnId} has been recorded.`;
+          localStorage.removeItem('irangaReg');
+        } else {
+          statusEl.style.color = '#ff8787';
+          statusEl.textContent = result.message || 'Could not verify registration.';
+          submitBtn.disabled = false;
+        }
+      } catch (err) {
+        statusEl.style.color = '#ff8787';
+        statusEl.textContent = 'Network error while saving registration. Please check your connection and try again.';
+        submitBtn.disabled = false;
+      }
     }
 
     window.addEventListener('DOMContentLoaded', loadRegistrationSummary);
